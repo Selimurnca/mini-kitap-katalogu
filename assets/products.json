@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Suç ve Ceza",
+    "author": "Fyodor Dostoyevski",
+    "price": 89.90,
+    "category": "Klasik",
+    "image": "assets/images/c1.png",
+    "featured": true,
+    "description": "Petersburg'da yoksul bir öğrencinin işlediği cinayetin ardından yaşadığı vicdan muhasebesini anlatan, psikolojik roman türünün başyapıtlarından biri."
+  },
+  {
+    "id": 2,
+    "title": "Sefiller",
+    "author": "Victor Hugo",
+    "price": 120.00,
+    "category": "Klasik",
+    "image": "assets/images/c2.png",
+    "featured": false,
+    "description": "19. yüzyıl Fransa'sında adalet, yoksulluk ve merhameti Jean Valjean'ın hikâyesiyle işleyen destansı bir klasik."
+  },
+  {
+    "id": 3,
+    "title": "Kozmos",
+    "author": "Carl Sagan",
+    "price": 75.50,
+    "category": "Bilim",
+    "image": "assets/images/c3.png",
+    "featured": true,
+    "description": "Evrenin, bilimin ve insanlığın kozmik yolculuğunu herkesin anlayabileceği bir dille anlatan popüler bilim klasiği."
+  },
+  {
+    "id": 4,
+    "title": "Simyacı",
+    "author": "Paulo Coelho",
+    "price": 55.00,
+    "category": "Roman",
+    "image": "assets/images/c4.png",
+    "featured": false,
+    "description": "Endülüslü çoban Santiago'nun kişisel menkıbesinin peşinden çıktığı, ilham verici bir kendini keşfetme yolculuğu."
+  },
+  {
+    "id": 5,
+    "title": "Sapiens: Hayvanlardan Tanrılara",
+    "author": "Yuval Noah Harari",
+    "price": 145.00,
+    "category": "Tarih",
+    "image": "assets/images/c5.png",
+    "featured": true,
+    "description": "İnsan türünün taş devrinden bugüne uzanan tarihini bilişsel, tarımsal ve bilimsel devrimler üzerinden anlatan çok satan bir eser."
+  },
+  {
+    "id": 6,
+    "title": "Küçük Prens",
+    "author": "Antoine de Saint-Exupéry",
+    "price": 39.90,
+    "category": "Çocuk",
+    "image": "assets/images/c6.png",
+    "featured": false,
+    "description": "Küçük bir prensin gezegen gezegen dolaşırken sevgiyi, dostluğu ve büyümenin anlamını keşfettiği zamansız bir masal."
+  }
+]
