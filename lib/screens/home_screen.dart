@@ -5,6 +5,8 @@ import '../data/book_repository.dart';
 import '../models/book.dart';
 import '../widgets/banner_view.dart';
 import '../widgets/cart_badge.dart';
+import '../widgets/rating_stars.dart';
+import '../widgets/theme_toggle.dart';
 import 'book_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -23,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mini Kitap Kataloğu'),
-        actions: const [CartBadge()],
+        actions: const [ThemeToggle(), CartBadge()],
       ),
       body: FutureBuilder<List<Book>>(
         future: _future,
@@ -36,27 +38,50 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           final books = snapshot.data ?? const <Book>[];
           final featured = books.where((b) => b.featured).toList();
+          final categories = <String>{for (final b in books) b.category}.toList();
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
               const BannerView(),
-              const SizedBox(height: 20),
-              _SectionHeader(
-                title: 'Öne Çıkan Kitaplar',
-                onAction: () =>
-                    Navigator.pushNamed(context, AppRoutes.catalog),
+              const SizedBox(height: 22),
+              _sectionTitle('Kategoriler'),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final c in categories)
+                    ActionChip(
+                      label: Text(c),
+                      onPressed: () => Navigator.pushNamed(
+                          context, AppRoutes.catalog,
+                          arguments: c),
+                    ),
+                ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 22),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _sectionTitle('Öne Çıkan Kitaplar'),
+                  TextButton(
+                    onPressed: () =>
+                        Navigator.pushNamed(context, AppRoutes.catalog),
+                    child: const Text('Tümünü Gör'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               SizedBox(
-                height: 250,
+                height: 290,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: featured.length,
                   itemBuilder: (context, index) {
                     final book = featured[index];
+                    // anonim route (MaterialPageRoute) örneği
                     return _FeaturedCard(
                       book: book,
-                      // anonim route (MaterialPageRoute) örneği
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -67,13 +92,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
                   onPressed: () =>
                       Navigator.pushNamed(context, AppRoutes.catalog),
-                  icon: const Icon(Icons.grid_view),
+                  icon: const Icon(Icons.grid_view_rounded),
                   label: const Text('Tüm Kataloğu Gör'),
                 ),
               ),
@@ -83,26 +111,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-}
 
-class _SectionHeader extends StatelessWidget {
-  final String title;
-  final VoidCallback onAction;
-
-  const _SectionHeader({required this.title, required this.onAction});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(title,
-            style:
-                const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        TextButton(onPressed: onAction, child: const Text('Tümünü Gör')),
-      ],
-    );
-  }
+  Widget _sectionTitle(String text) => Text(
+        text,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      );
 }
 
 class _FeaturedCard extends StatelessWidget {
@@ -116,8 +129,8 @@ class _FeaturedCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 140,
-        margin: const EdgeInsets.only(right: 12),
+        width: 150,
+        margin: const EdgeInsets.only(right: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -127,23 +140,26 @@ class _FeaturedCard extends StatelessWidget {
                 tag: 'book-${book.id}',
                 child: Image.asset(
                   book.image,
-                  height: 180,
-                  width: 140,
+                  height: 195,
+                  width: 150,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => Container(
-                    height: 180,
-                    width: 140,
+                    height: 195,
+                    width: 150,
                     color: Colors.grey.shade300,
                     child: const Icon(Icons.menu_book, size: 40),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(book.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 3),
+            RatingStars(rating: book.rating, size: 13, showValue: true),
+            const SizedBox(height: 3),
             Text('${book.price.toStringAsFixed(2)} ₺',
                 style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,

@@ -5,8 +5,10 @@
     "author": "Fyodor Dostoyevski",
     "price": 89.90,
     "category": "Klasik",
-    "image": "assets/images/c1.png",
+    "image": "assets/images/suc_ve_ceza.jpg",
     "featured": true,
+    "rating": 4.8,
+    "year": 1866,
     "description": "Petersburg'da yoksul bir öğrencinin işlediği cinayetin ardından yaşadığı vicdan muhasebesini anlatan, psikolojik roman türünün başyapıtlarından biri."
   },
   {
@@ -15,8 +17,10 @@
     "author": "Victor Hugo",
     "price": 120.00,
     "category": "Klasik",
-    "image": "assets/images/c2.png",
+    "image": "assets/images/sefiller.jpg",
     "featured": false,
+    "rating": 4.7,
+    "year": 1862,
     "description": "19. yüzyıl Fransa'sında adalet, yoksulluk ve merhameti Jean Valjean'ın hikâyesiyle işleyen destansı bir klasik."
   },
   {
@@ -25,8 +29,10 @@
     "author": "Carl Sagan",
     "price": 75.50,
     "category": "Bilim",
-    "image": "assets/images/c3.png",
+    "image": "assets/images/kozmos.jpg",
     "featured": true,
+    "rating": 4.9,
+    "year": 1980,
     "description": "Evrenin, bilimin ve insanlığın kozmik yolculuğunu herkesin anlayabileceği bir dille anlatan popüler bilim klasiği."
   },
   {
@@ -35,28 +41,46 @@
     "author": "Paulo Coelho",
     "price": 55.00,
     "category": "Roman",
-    "image": "assets/images/c4.png",
+    "image": "assets/images/simyaci.jpg",
     "featured": false,
+    "rating": 4.3,
+    "year": 1988,
     "description": "Endülüslü çoban Santiago'nun kişisel menkıbesinin peşinden çıktığı, ilham verici bir kendini keşfetme yolculuğu."
   },
   {
     "id": 5,
-    "title": "Sapiens: Hayvanlardan Tanrılara",
-    "author": "Yuval Noah Harari",
-    "price": 145.00,
-    "category": "Tarih",
-    "image": "assets/images/c5.png",
-    "featured": true,
-    "description": "İnsan türünün taş devrinden bugüne uzanan tarihini bilişsel, tarımsal ve bilimsel devrimler üzerinden anlatan çok satan bir eser."
-  },
-  {
-    "id": 6,
     "title": "Küçük Prens",
     "author": "Antoine de Saint-Exupéry",
     "price": 39.90,
     "category": "Çocuk",
-    "image": "assets/images/c6.png",
-    "featured": false,
+    "image": "assets/images/kucuk_prens.jpg",
+    "featured": true,
+    "rating": 4.9,
+    "year": 1943,
     "description": "Küçük bir prensin gezegen gezegen dolaşırken sevgiyi, dostluğu ve büyümenin anlamını keşfettiği zamansız bir masal."
+  },
+  {
+    "id": 6,
+    "title": "Prens",
+    "author": "Niccolò Machiavelli",
+    "price": 45.00,
+    "category": "Klasik",
+    "image": "assets/images/prens.jpg",
+    "featured": false,
+    "rating": 4.5,
+    "year": 1532,
+    "description": "Siyaset felsefesinin köşe taşı sayılan, iktidarın nasıl elde edilip korunacağını sarsıcı bir gerçekçilikle ele alan klasik bir başyapıt."
+  },
+  {
+    "id": 7,
+    "title": "Tutunamayanlar",
+    "author": "Oğuz Atay",
+    "price": 110.00,
+    "category": "Roman",
+    "image": "assets/images/tutunamayanlar.jpg",
+    "featured": true,
+    "rating": 4.8,
+    "year": 1972,
+    "description": "Türk edebiyatının modernist başyapıtı; hayata tutunamayan bireylerin iç dünyasını yenilikçi anlatımıyla derinlemesine işleyen bir roman."
   }
 ]

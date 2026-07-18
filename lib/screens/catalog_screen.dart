@@ -20,11 +20,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
   String? _error;
   String _query = '';
   String _category = 'Tümü';
+  bool _argsApplied = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Ana sayfadaki kategori chip'inden gelen başlangıç filtresi (Route Arguments).
+    if (!_argsApplied) {
+      final arg = ModalRoute.of(context)?.settings.arguments;
+      if (arg is String) _category = arg;
+      _argsApplied = true;
+    }
   }
 
   Future<void> _load() async {
@@ -123,7 +135,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 0.58,
+        childAspectRatio: 0.55,
         crossAxisSpacing: 14,
         mainAxisSpacing: 14,
       ),

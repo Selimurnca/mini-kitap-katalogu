@@ -7,6 +7,8 @@ class Book {
   final String description;
   final String image; // yerel asset yolu, ör: assets/images/c1.png
   final bool featured;
+  final double rating;
+  final int year;
 
   const Book({
     required this.id,
@@ -17,6 +19,8 @@ class Book {
     required this.description,
     required this.image,
     required this.featured,
+    required this.rating,
+    required this.year,
   });
 
   factory Book.fromJson(Map<String, dynamic> json) {
@@ -29,6 +33,8 @@ class Book {
       description: json['description'] as String,
       image: json['image'] as String,
       featured: json['featured'] as bool? ?? false,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
+      year: json['year'] as int? ?? 0,
     );
   }
 
@@ -41,5 +47,7 @@ class Book {
         'description': description,
         'image': image,
         'featured': featured,
+        'rating': rating,
+        'year': year,
       };
 }

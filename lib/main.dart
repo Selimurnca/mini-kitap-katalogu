@@ -5,6 +5,7 @@ import 'screens/book_detail_screen.dart';
 import 'screens/cart_screen.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/home_screen.dart';
+import 'theme.dart';
 
 void main() {
   runApp(const MiniKatalogApp());
@@ -15,19 +16,23 @@ class MiniKatalogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Mini Kitap Kataloğu',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3B5BDB)),
-        useMaterial3: true,
-      ),
-      initialRoute: AppRoutes.home,
-      routes: {
-        AppRoutes.home: (_) => const HomeScreen(),
-        AppRoutes.catalog: (_) => const CatalogScreen(),
-        AppRoutes.detail: (_) => const BookDetailScreen(),
-        AppRoutes.cart: (_) => const CartScreen(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          title: 'Mini Kitap Kataloğu',
+          debugShowCheckedModeBanner: false,
+          theme: buildAppTheme(Brightness.light),
+          darkTheme: buildAppTheme(Brightness.dark),
+          themeMode: mode,
+          initialRoute: AppRoutes.home,
+          routes: {
+            AppRoutes.home: (_) => const HomeScreen(),
+            AppRoutes.catalog: (_) => const CatalogScreen(),
+            AppRoutes.detail: (_) => const BookDetailScreen(),
+            AppRoutes.cart: (_) => const CartScreen(),
+          },
+        );
       },
     );
   }
